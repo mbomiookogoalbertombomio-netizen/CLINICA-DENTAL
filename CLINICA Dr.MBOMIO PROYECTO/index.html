@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Sanitario - clinica dental Dr.MBOMIO</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <!-- ========== PANTALLA PRINCIPAL ========== -->
+    <div id="pantalla-login" class="pantalla-login">
+        <div class="caja-login">
+            <div class="login-logo"><i class='bx bx-plus-medical'></i></div>
+            <h2>Clínica Dental Dr. MBOMIO</h2>
+            <p class="subtitulo-login">Sistema de Gestión Sanitaria Digital</p>
+
+            <div class="aviso aviso-info aviso-login">
+                <i class='bx bx-info-circle'></i>
+                <div>
+                    <strong>Acceso de demostración</strong><br>
+                    Selecciona un rol para autocompletar las credenciales
+                </div>
+            </div>
+
+            <div class="selector-rol">
+                <button type="button" class="opcion-rol" onclick="seleccionarRol('medico', this)">
+                    <i class='bx bx-user-check'></i> Médico
+                </button>
+                <button type="button" class="opcion-rol" onclick="seleccionarRol('admin', this)">
+                    <i class='bx bx-cog'></i> Administrador
+                </button>
+                <button type="button" class="opcion-rol" onclick="seleccionarRol('enfermeria', this)">
+                    <i class='bx bx-heart'></i> Enfermero/a
+                </button>
+                <button type="button" class="opcion-rol" onclick="seleccionarRol('paciente', this)">
+                    <i class='bx bx-user'></i> Paciente
+                </button>
+            </div>
+
+            <form id="form-login" novalidate>
+                <div class="grupo-campo">
+                    <label for="input-usuario" class="obligatorio">USUARIO</label>
+                    <div class="campo-icono">
+                        <i class='bx bx-user'></i>
+                        <input type="text" id="input-usuario" class="campo" placeholder="Ej: doctor, admin, paciente..."
+                            autocomplete="username">
+                    </div>
+                    <span id="err-login-usuario" class="mensaje-error">Introduce tu nombre de usuario</span>
+                </div>
+                <div class="grupo-campo">
+                    <label for="input-password" class="obligatorio">CONTRASEÑA</label>
+                    <div class="campo-icono">
+                        <i class='bx bx-lock-alt'></i>
+                        <input type="password" id="input-password" class="campo" placeholder="Contraseña"
+                            autocomplete="current-password">
+                    </div>
+                    <span id="err-login-password" class="mensaje-error">Introduce tu contraseña</span>
+                    <span id="error-login" class="mensaje-error">Usuario o contraseña incorrectos</span>
+                </div>
+                <button type="submit" class="btn btn-primario btn-ancho-completo">
+                    <i class='bx bx-log-in-circle'></i> Entrar al sistema
+                </button>
+            </form>
+
+            <div class="login-divider"><span>¿Eres paciente nuevo?</span></div>
+            <button type="button" class="btn btn-outline-primario btn-ancho-completo"
+                onclick="mostrarRegistroPaciente()">
+                <i class='bx bx-user-plus'></i> Registrarme desde casa
+            </button>
+
+        </div>
+    </div>
+
+    <!-- ========== REGISTRO EXTERNO (desde casa) ========== -->
+    <div id="pantalla-registro-paciente" class="pantalla-login oculto">
+        <div class="caja-login caja-login-ancha">
+            <div class="registro-cabecera">
+                <div class="login-logo login-logo-pequeno"><i class='bx bx-user-plus'></i></div>
+                <div>
+                    <h2 class="titulo-registro">Registro de Paciente</h2>
+                    <p class="subtitulo-login subtitulo-sin-margen">Clínica Dental Dr. MBOMIO</p>
+                </div>
+            </div>
+            <div class="aviso aviso-info aviso-con-margen">
+                <i class='bx bx-shield-check'></i>
+                <div>Puedes registrarte <strong>desde casa</strong>. La clínica recibirá tu solicitud.</div>
+            </div>
+            <form id="form-registro-paciente-externo" novalidate>
+                <div class="grupo-campo">
+                    <label for="ext-nombre" class="obligatorio">Nombre completo</label>
+                    <div class="campo-icono">
+                        <i class='bx bx-user'></i>
+                        <input type="text" id="ext-nombre" class="campo" placeholder="Ej: María Esono Nguema">
+                    </div>
+                </div>
+                <div class="fila-campos">
+                    <div class="grupo-campo">
+                        <label for="ext-fecha-nacimiento" class="obligatorio">Fecha de nacimiento</label>
+                        <input type="date" id="ext-fecha-nacimiento" class="campo">
+                    </div>
+                    <div class="grupo-campo">
+                        <label for="ext-sexo" class="obligatorio">Sexo</label>
+                        <select id="ext-sexo" class="campo">
+                            <option value="">-- Seleccionar --</option>
+                            <option value="Masculino">Masculino</option>
+                            <option value="Femenino">Femenino</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grupo-campo">
+                    <label for="ext-telefono" class="obligatorio">Teléfono</label>
+                    <input type="tel" id="ext-telefono" class="campo" placeholder="Ej: +240 555 638 394">
+                </div>
+                <div class="grupo-campo">
+                    <label for="ext-motivo" class="obligatorio">Motivo de consulta</label>
+                    <textarea id="ext-motivo" class="campo" rows="3"
+                        placeholder="Describe brevemente tu consulta..."></textarea>
+                </div>
+                <div class="acciones-formulario acciones-formulario-arriba">
+                    <button type="button" class="btn btn-gris" onclick="volverAlLogin()">
+                        <i class='bx bx-arrow-back'></i> Volver
+                    </button>
+                    <button type="submit" class="btn btn-primario">
+                        <i class='bx bx-check-circle'></i> Enviar solicitud
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ========== APLICACIÓN PRINCIPAL ========== -->
+    <div id="app-principal" class="oculto">
+
+        <nav class="navbar">
+            <div class="navbar-contenido">
+                <a href="#" class="navbar-logo" onclick="navegarA('inicio'); return false;">
+                    <i class='bx bx-plus-medical navbar-icono-grande'></i>
+                    <div class="navbar-logo-texto">
+                        <h1>Clínica Dental Dr. MBOMIO</h1>
+                        <span>Sistema de Gestión Sanitaria</span>
+                    </div>
+                </a>
+                <button type="button" class="menu-hamburguesa" id="btn-hamburguesa" aria-label="Abrir menú">
+                    <i class='bx bx-menu'></i>
+                </button>
+                <ul class="navbar-menu" id="menu-principal">
+                    <li><a href="#" data-seccion="inicio" class="activo" onclick="navegarA('inicio'); return false;"><i
+                                class='bx bx-home'></i> Inicio</a></li>
+                    <li><a href="#" data-seccion="pacientes" onclick="navegarA('pacientes'); return false;"><i
+                                class='bx bx-group'></i> Pacientes</a></li>
+                    <li><a href="#" data-seccion="citas" onclick="navegarA('citas'); return false;"><i
+                                class='bx bx-calendar-check'></i> Citas</a></li>
+                    <li><a href="#" data-seccion="registro" onclick="navegarA('registro'); return false;"><i
+                                class='bx bx-user-plus'></i> Registrar</a></li>
+                    <li><a href="#" data-seccion="personal" onclick="navegarA('personal'); return false;"><i
+                                class='bx bx-id-card'></i> Personal</a></li>
+                    <li><a href="#" data-seccion="sobrenosotros" onclick="navegarA('sobrenosotros'); return false;"><i
+                                class='bx bx-building-house'></i> Sobre Nosotros</a></li>
+                </ul>
+                <div class="navbar-usuario">
+                    <span id="nombre-usuario-nav" class="nombre-usuario-nav"></span>
+                    <button type="button" class="btn-cerrar-sesion" onclick="cerrarSesion()">
+                        <i class='bx bx-log-out'></i> <span>Salir</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="contenedor-notificaciones" id="contenedor-notificaciones"></div>
+
+        <!-- INICIO -->
+        <section id="pagina-inicio" class="pagina pagina-activa">
+            <div class="hero hero-bg">
+                <div class="hero-overlay"></div>
+                <div class="hero-contenido">
+                    <h2>Sistema de Gestión Sanitaria Digital</h2>
+                    <p>Bienvenido al sistema de la Clínica Dental Dr. MBOMIO.</p>
+                    <div class="hero-botones">
+                        <button type="button" class="btn btn-primario" onclick="navegarA('registro')">
+                            <i class='bx bx-user-plus'></i> Nuevo Paciente
+                        </button>
+                        <button type="button" class="btn btn-secundario" onclick="navegarA('citas')">
+                            <i class='bx bx-calendar-check'></i> Ver Citas
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="estadisticas solo-personal">
+                <h2><i class='bx bx-bar-chart-alt-2'></i> Resumen del día</h2>
+                <div class="cuadricula cuadricula-centrada">
+                    <div class="tarjeta hover-card" onclick="navegarA('pacientes')">
+                        <div class="tarjeta-icono icono-azul"><i class='bx bx-group'></i></div>
+                        <span class="tarjeta-numero">4</span>
+                        <h3>Pacientes Activos</h3>
+                    </div>
+                    <div class="tarjeta hover-card" onclick="navegarA('citas')">
+                        <div class="tarjeta-icono icono-verde"><i class='bx bx-calendar-check'></i></div>
+                        <span class="tarjeta-numero">2</span>
+                        <h3>Citas Confirmadas</h3>
+                    </div>
+                    <div class="tarjeta hover-card" onclick="navegarA('personal')">
+                        <div class="tarjeta-icono icono-naranja"><i class='bx bx-id-card'></i></div>
+                        <span class="tarjeta-numero">2/3</span>
+                        <h3>Médicos Disponibles</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="contenedor solo-personal">
+                <div class="grid-dos-columnas">
+                    <div>
+                        <h2 class="titulo-seccion-modulos">Módulos del Sistema</h2>
+                        <div class="lista-modulos">
+                            <div class="tarjeta hover-card modulo-item modulo-item-fila"
+                                onclick="navegarA('pacientes')">
+                                <span class="tarjeta-icono icono-azul modulo-icono-inline"><i
+                                        class='bx bx-group'></i></span>
+                                <div>
+                                    <h3 class="modulo-titulo">Gestión de Pacientes</h3>
+                                    <p class="modulo-texto">Registros e historiales</p>
+                                </div>
+                                <i class='bx bx-chevron-right modulo-flecha'></i>
+                            </div>
+                            <div class="tarjeta hover-card modulo-item modulo-item-fila" onclick="navegarA('citas')">
+                                <span class="tarjeta-icono icono-verde modulo-icono-inline"><i
+                                        class='bx bx-calendar-check'></i></span>
+                                <div>
+                                    <h3 class="modulo-titulo">Gestión de Citas</h3>
+                                    <p class="modulo-texto">Agenda médica</p>
+                                </div>
+                                <i class='bx bx-chevron-right modulo-flecha'></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h2 class="titulo-seccion-modulos">Médicos Disponibles</h2>
+                        <div class="caja-formulario caja-formulario-padding">
+                            <div class="medico-disponible-item">
+                                <i class='bx bx-user-check medico-disponible-icono'></i>
+                                <div>
+                                    <strong>Dr. MBOMIO</strong><br>
+                                    <span class="medico-disponible-especialidad">Odontología</span>
+                                </div>
+                                <span class="badge badge-verde badge-auto">Disponible</span>
+                            </div>
+                            <div class="medico-disponible-item">
+                                <i class='bx bx-user-check medico-disponible-icono'></i>
+                                <div>
+                                    <strong>Era. Ana Mba Nchama</strong><br>
+                                    <span class="medico-disponible-especialidad">Blanqueamiento e implante</span>
+                                </div>
+                                <span class="badge badge-verde badge-auto">Disponible</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PACIENTES -->
+        <section id="pagina-pacientes" class="pagina">
+            <div class="seccion-titulo seccion-bg-pacientes">
+                <div class="seccion-titulo-overlay">
+                    <h2><i class='bx bx-group'></i> Gestión de Pacientes</h2>
+                    <p>Listado de pacientes y área personal del paciente</p>
+                </div>
+            </div>
+            <div class="contenedor">
+
+                <!-- Vista del PERSONAL -->
+                <div class="solo-personal">
+                    <div class="barra-herramientas">
+                        <div class="buscador">
+                            <input type="text" placeholder="Buscar por nombre, ID o teléfono...">
+                        </div>
+                        <button type="button" class="btn btn-primario hover-btn" onclick="navegarA('registro')">
+                            <i class='bx bx-user-plus'></i> Nuevo Paciente
+                        </button>
+                    </div>
+                    <div class="caja-formulario caja-tabla-sin-padding">
+                        <div class="tabla-contenedor">
+                            <table name="tabla-pacientes" id="tabla-pacientes">
+                                <thead>
+                                    <tr>
+                                        <th>ID Paciente</th>
+                                        <th>Nombre Completo</th>
+                                        <th>Edad</th>
+                                        <th>Sexo</th>
+                                        <th>Teléfono</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong class="id-tabla">cdm-2026-001</strong></td>
+                                        <td>María Esono Nguema</td>
+                                        <td>34 años</td>
+                                        <td>Femenino</td>
+                                        <td>222 123 456</td>
+                                        <td><span class="badge badge-verde">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong class="id-tabla">cdm-2026-002</strong></td>
+                                        <td>Juan Nchama Ondo</td>
+                                        <td>56 años</td>
+                                        <td>Masculino</td>
+                                        <td>222 654 321</td>
+                                        <td><span class="badge badge-verde">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong class="id-tabla">cdm-2026-003</strong></td>
+                                        <td>Amelia Mba Abeso</td>
+                                        <td>28 años</td>
+                                        <td>Femenino</td>
+                                        <td>222 789 012</td>
+                                        <td><span class="badge badge-verde">Activo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong class="id-tabla">cdm-2026-004</strong></td>
+                                        <td>Pedro Olo Mba</td>
+                                        <td>71 años</td>
+                                        <td>Masculino</td>
+                                        <td>222 345 678</td>
+                                        <td><span class="badge badge-azul">Ingresado</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vista del PACIENTE: sus datos, citas y formulario -->
+                <div class="solo-paciente">
+                    <div class="caja-formulario caja-formulario-margen">
+                        <h3><i class='bx bx-id-card'></i> Mis Datos</h3>
+                        <p><strong>ID:</strong> cdm-2026-001</p>
+                        <p><strong>Nombre:</strong> María Esono Nguema</p>
+                        <p><strong>Edad:</strong> 34 años</p>
+                        <p><strong>Teléfono:</strong> 222 123 456</p>
+                        <p><strong>Estado:</strong> <span class="badge badge-verde">Activo</span></p>
+                    </div>
+
+                    <div class="caja-formulario caja-formulario-margen">
+                        <h3><i class='bx bx-calendar-check'></i> Mis Citas</h3>
+                        <div class="tabla-contenedor">
+                            <table name="tabla-mis-citas" id="tabla-mis-citas">
+                                <thead>
+                                    <tr>
+                                        <th>ID Cita</th>
+                                        <th>Médico</th>
+                                        <th>Especialidad</th>
+                                        <th>Fecha</th>
+                                        <th>Hora</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cuerpo-mis-citas">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="caja-formulario">
+                        <h3><i class='bx bx-calendar-plus'></i> Solicitar Nueva Cita</h3>
+                        <p class="texto-gris-margen">Rellena el formulario y la clínica confirmará tu cita.</p>
+                        <form id="form-solicitar-cita" novalidate>
+                            <div class="grupo-campo">
+                                <label for="sol-especialidad" class="obligatorio">Especialidad</label>
+                                <select id="sol-especialidad" class="campo" required>
+                                    <option value="">-- Seleccionar --</option>
+                                    <option value="Odontologia">Odontología general</option>
+                                    <option value="Limpieza dental">Limpieza dental</option>
+                                    <option value="Blanqueamiento">Blanqueamiento</option>
+                                    <option value="Urgencia">Urgencia dental</option>
+                                </select>
+                            </div>
+                            <div class="fila-campos">
+                                <div class="grupo-campo">
+                                    <label for="sol-fecha" class="obligatorio">Fecha deseada</label>
+                                    <input type="date" id="sol-fecha" class="campo" required>
+                                </div>
+                                <div class="grupo-campo">
+                                    <label for="sol-hora" class="obligatorio">Hora deseada</label>
+                                    <input type="time" id="sol-hora" class="campo" required>
+                                </div>
+                            </div>
+                            <div class="acciones-formulario">
+                                <button type="submit" class="btn btn-primario">
+                                    <i class='bx bx-send'></i> Enviar solicitud
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CITAS -->
+        <section id="pagina-citas" class="pagina">
+            <div class="seccion-titulo seccion-bg-citas">
+                <div class="seccion-titulo-overlay">
+                    <h2><i class='bx bx-calendar-check'></i> Agenda de Citas Médicas</h2>
+                    <p>Consulta las citas programadas en la clínica</p>
+                </div>
+            </div>
+            <div class="contenedor solo-personal">
+                <div class="aviso aviso-info aviso-con-margen">
+                    <i class='bx bx-info-circle'></i>
+                    <div>Las solicitudes de los pacientes aparecen aquí. El <strong>médico</strong> puede aceptarlas con
+                        el botón verde.</div>
+                </div>
+                <div class="caja-formulario caja-tabla-sin-padding">
+                    <div class="tabla-contenedor">
+                        <table name="tabla-citas" id="tabla-citas">
+                            <thead>
+                                <tr>
+                                    <th>ID Cita</th>
+                                    <th>Paciente</th>
+                                    <th>Médico</th>
+                                    <th>Especialidad</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Estado</th>
+                                    <th class="col-accion-cita">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpo-tabla-citas">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- REGISTRO INTERNO -->
+        <section id="pagina-registro" class="pagina">
+            <div class="seccion-titulo seccion-bg-registro">
+                <div class="seccion-titulo-overlay">
+                    <h2><i class='bx bx-user-plus'></i> Registrar Nuevo Paciente</h2>
+                    <p>Formulario para añadir un paciente al sistema</p>
+                </div>
+            </div>
+            <div class="contenedor contenedor-estrecho solo-personal">
+                <form id="form-nuevo-paciente" novalidate>
+                    <div class="caja-formulario">
+                        <h3><i class='bx bx-user-circle'></i> Datos Personales</h3>
+                        <div class="grupo-campo">
+                            <label for="pac-nombre" class="obligatorio"> Nombre completo</label>
+                            <input type="text" id="pac-nombre" class="campo" placeholder="Ej: María Esono Nguema">
+                        </div>
+                        <div class="fila-campos">
+                            <div class="grupo-campo">
+                                <label for="pac-fecha-nacimiento" class="obligatorio"> Fecha de nacimiento</label>
+                                <input type="date" id="pac-fecha-nacimiento" class="campo">
+                            </div>
+                            <div class="grupo-campo">
+                                <label for="pac-sexo" class="obligatorio">Sexo</label>
+                                <select id="pac-sexo" class="campo">
+                                    <option value="">-- Seleccionar --</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Femenino">Femenino</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grupo-campo">
+                            <label for="pac-telefono" class="obligatorio"> Teléfono</label>
+                            <input type="tel" id="pac-telefono" class="campo" placeholder="Ej: +240 222 123 456">
+                        </div>
+                    </div>
+                    <div class="acciones-formulario">
+                        <button type="submit" class="btn btn-primario">
+                            <i class='bx bx-check-circle'></i> Registrar Paciente
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- PERSONAL -->
+        <section id="pagina-personal" class="pagina">
+            <div class="seccion-titulo seccion-bg-personal">
+                <div class="seccion-titulo-overlay">
+                    <h2><i class='bx bx-id-card'></i> Personal Médico</h2>
+                    <p>Directorio del personal sanitario</p>
+                </div>
+            </div>
+            <div class="contenedor solo-personal">
+                <div class="caja-formulario caja-tabla-sin-padding">
+                    <div class="tabla-contenedor">
+                        <table name="tabla-personal" id="tabla-personal">
+                            <thead>
+                                <tr>
+                                    <th>Nombre</th>
+                                    <th>Especialidad</th>
+                                    <th>Turno</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Dr. MBOMIO</strong></td>
+                                    <td>Odontología</td>
+                                    <td>Mañana</td>
+                                    <td><span class="badge badge-verde">Disponible</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Era. Ana Mba Nchama</strong></td>
+                                    <td>Blanqueamiento e implante</td>
+                                    <td>Tarde</td>
+                                    <td><span class="badge badge-verde">Disponible</span></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ero. Carlos Owono</strong></td>
+                                    <td>Limpieza dental</td>
+                                    <td>Mañana</td>
+                                    <td><span class="badge badge-azul">En consulta</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="leyenda-personal">
+                    <span class="leyenda-texto">Leyenda:</span>
+                    <span class="badge badge-verde">Disponible</span>
+                    <span class="badge badge-azul">En consulta</span>
+                    <span class="badge badge-rojo">En urgencias</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SOBRE NOSOTROS (accesible por todos, incluido el paciente) -->
+        <section id="pagina-sobrenosotros" class="pagina">
+            <div class="seccion-titulo seccion-bg-sobrenosotros">
+                <div class="seccion-titulo-overlay">
+                    <h2><i class='bx bx-building-house'></i> Sobre Nosotros</h2>
+                    <p>Conócenos: misión, visión y valores</p>
+                </div>
+            </div>
+            <div class="contenedor contenedor-sobre">
+                <div class="caja-formulario sobre-hero">
+                    <div class="sobre-logo"><i class='bx bx-plus-medical'></i></div>
+                    <h2 >Clínica Dental Dr. MBOMIO</h2>
+                    <p>Centro de salud dental en Bata, Guinea Ecuatorial.</p>
+                </div>
+                <div class="grid-tres-columnas">
+                    <div class="tarjeta hover-card tarjeta-centrada tarjeta-mvv">
+                        <div class="tarjeta-icono icono-azul tarjeta-icono-centro tarjeta-icono-grande">
+                            <i class='bx bx-heart-circle'></i>
+                        </div>
+                        <h3><i class='bx bx-heart-circle icono-mvv-titulo'></i> Misión</h3>
+                        <p>Brindar atención dental de calidad a todos los ciudadanos.</p>
+                    </div>
+                    <div class="tarjeta hover-card tarjeta-centrada tarjeta-mvv">
+                        <div class="tarjeta-icono icono-verde tarjeta-icono-centro tarjeta-icono-grande">
+                            <i class='bx bx-bullseye'></i>
+                        </div>
+                        <h3><i class='bx bx-bullseye icono-mvv-titulo'></i> Visión</h3>
+                        <p>Ser referente de salud dental en Guinea Ecuatorial.</p>
+                    </div>
+                    <div class="tarjeta hover-card tarjeta-centrada tarjeta-mvv">
+                        <div class="tarjeta-icono icono-naranja tarjeta-icono-centro tarjeta-icono-grande">
+                            <i class='bx bx-award'></i>
+                        </div>
+                        <h3><i class='bx bx-award icono-mvv-titulo'></i> Valores</h3>
+                        <p>Humanidad, profesionalidad e innovación.</p>
+                    </div>
+                </div>
+                <div class="caja-formulario">
+                    <h3><i class='bx bx-plus-medical'></i> Nuestros Tratamientos</h3>
+                    <p class="texto-parrafo-sobre texto-parrafo-sobre-margen">Conoce algunos de los servicios que
+                        ofrecemos en la clínica.</p>
+                    <div class="grid-servicios-imagenes">
+                        <div class="tarjeta-servicio-imagen hover-card">
+                            <img src="imagenes/descargar (3).jpg" alt="Implantes de dientes">
+                            <h4>IMPLANTE DE DIENTES</h4>
+                            <p>Solución fija y natural para recuperar dientes perdidos.</p>
+                        </div>
+                        <div class="tarjeta-servicio-imagen hover-card">
+                            <img src="imagenes/descargar.jpg" alt="Blanqueamiento dental">
+                            <h4>BLANQUEAMIENTO DENTAL</h4>
+                            <p>Consigue una sonrisa más blanca y brillante de forma segura.</p>
+                        </div>
+                        <div class="tarjeta-servicio-imagen hover-card">
+                            <img src="imagenes/descargar (2).jpg" alt="Tratamiento de caries">
+                            <h4>TRATAMIENTO DE CARIES</h4>
+                            <p>Detectamos y tratamos las caries para cuidar tu salud bucal-dental.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="caja-formulario">
+                    <h3><i class='bx bx-info-circle'></i> Sobre la Clínica</h3>
+                    <p class="texto-parrafo-sobre">
+                        La Clínica Dental Dr. Mbomio está situada en el barrio de Nkuantoma, en Bata.
+                        Fue fundada por el Dr. Mbomio y ofrece atención odontológica accesible
+                        con dos consultorios, sala de espera y recepción.
+                    </p>
+                </div>
+                <div class="caja-formulario">
+                    <h3><i class='bx bx-map-pin'></i> Nuestra ubicación</h3>
+                    <div class="grid-ubicacion">
+                        <p class="texto-ubicacion">
+                            <i class='bx bx-map icono-secundario'></i> <strong>Dirección:</strong> Bata, Litoral, Guinea
+                            Ecuatorial<br>
+                            <i class='bx bx-phone icono-secundario'></i> <strong>Teléfono:</strong> +240 555 638 394<br>
+                            <i class='bx bx-envelope icono-secundario'></i> <strong>Email:</strong>
+                            cilinicadrmbomio@gmail.com
+                        </p>
+                        <p class="texto-ubicacion">
+                            <i class='bx bx-calendar icono-secundario'></i> <strong>Consultas:</strong> Lunes a Viernes,
+                            08:00–17:00<br>
+                            <i class='bx bx-user-check icono-secundario'></i> <strong>Personal:</strong> +4
+                            profesionales
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-contenido">
+                <div class="footer-logo">
+                    <i class='bx bx-plus-medical'></i>
+                    <span>CLINICA DENTAL Dr.MBOMIO</span>
+                </div>
+                <p class="footer-desc">Sistema de Gestión Sanitaria Digital</p>
+                <div class="footer-links">
+                    <a href="#" onclick="navegarA('inicio'); return false;"><i class='bx bx-home'></i> Inicio</a>
+                    <a href="#" onclick="navegarA('sobrenosotros'); return false;"><i class='bx bx-building-house'></i>
+                        Sobre Nosotros</a>
+                </div>
+                <div class="footer-sep"></div>
+                <p class="footer-creditos">
+                    <strong></strong> TFG 2025/2026
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="js/app.js"></script>
+    <script src="modules/modulo-notificaciones.js"></script>
+    <script src="modules/modulo-citas.js"></script>
+    <script src="modules/modulo-pacientes.js"></script>
+    <script src="modules/modulo-registro-externo.js"></script>
+
+</body>
+
+</html>
